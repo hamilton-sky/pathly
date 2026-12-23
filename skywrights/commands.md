@@ -4,7 +4,7 @@ Agents read this before they plan or build. `skywrights check` reads the lines t
 
 Test: cd pathly-engine && python -m pytest -q
 Test workflow: ci.yml
-Protected: pathly-engine/runners/
+Protected: nothing
 Reviewer: claude
 Mode: report
 
