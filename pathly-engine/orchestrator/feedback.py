@@ -29,7 +29,7 @@ def highest_priority_feedback(
     include_human: bool = True,
 ) -> str | None:
     """Return the highest-priority known feedback file from a set of filenames."""
-    for feedback_file in FEEDBACK_PRIORITY:
+    for feedback_file in reversed(FEEDBACK_PRIORITY):
         if not include_human and feedback_file == FeedbackFile.HUMAN_QUESTIONS:
             continue
         if feedback_file in open_files:
