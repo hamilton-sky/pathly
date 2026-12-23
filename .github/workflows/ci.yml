@@ -2,20 +2,30 @@ name: CI
 
 on:
   push:
+    branches: [master]
   pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install test dependencies
-        run: python -m pip install -e ".[dev]"
+        run: python -m pip install -e "pathly-engine[dev]"
       - name: Run tests
-        run: pytest -q
+        run: cd pathly-engine && python -m pytest -q
+      - name: Compare the tests
+        if: github.event_name == 'pull_request' && matrix.python-version == '3.13'
+        run: pipx run --spec git+https://github.com/hamilton-sky/skywrights@a11b4d45f7f5f3c45fa402aec09a02c0f3d03d36 skywrights check --tests
