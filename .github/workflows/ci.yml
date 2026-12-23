@@ -28,4 +28,4 @@ jobs:
         run: cd pathly-engine && python -m pytest -q
       - name: Compare the tests
         if: github.event_name == 'pull_request' && matrix.python-version == '3.13'
-        run: pipx run --spec git+https://github.com/hamilton-sky/skywrights@1bff571368a8b54a37d4cead7ea2ded564bcb06b skywrights check --tests
+        run: pipx run --spec git+https://github.com/hamilton-sky/skywrights@28865d04de39141580053d4f6accca0c8a6248c2 skywrights check --tests
