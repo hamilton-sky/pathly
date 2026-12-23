@@ -21,7 +21,7 @@ def open_feedback_files(feedback_dir: Path) -> set[str]:
     """Return markdown feedback filenames currently open on disk."""
     if not feedback_dir.exists():
         return set()
-    return {path.name for path in feedback_dir.iterdir() if path.suffix == ".md"}
+    return {path.name for path in feedback_dir.iterdir() if path.is_file() and path.suffix == ".md"}
 
 
 def highest_priority_feedback(

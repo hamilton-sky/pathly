@@ -11,6 +11,12 @@ def test_open_feedback_files_returns_empty_for_missing_directory():
     assert open_feedback_files(Path("missing-feedback-dir")) == set()
 
 
+def test_a_folder_is_not_a_feedback_file(tmp_path):
+    (tmp_path / "OLD.md").mkdir()
+    (tmp_path / "REVIEW_FAILURES.md").write_text("x")
+    assert open_feedback_files(tmp_path) == {"REVIEW_FAILURES.md"}
+
+
 def test_highest_priority_feedback_uses_known_priority_order():
     open_files = {
         FeedbackFile.TEST_FAILURES,
