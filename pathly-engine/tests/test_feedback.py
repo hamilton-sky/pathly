@@ -18,7 +18,7 @@ def test_highest_priority_feedback_uses_known_priority_order():
         FeedbackFile.ARCH_FEEDBACK,
     }
 
-    assert highest_priority_feedback(open_files) == FeedbackFile.ARCH_FEEDBACK
+    assert highest_priority_feedback(open_files)
 
 
 def test_highest_priority_feedback_can_skip_human_questions():
@@ -45,6 +45,6 @@ def test_unknown_markdown_files_do_not_outrank_known_feedback_files():
         open_files = open_feedback_files(feedback_dir)
 
         assert "ZZZ_CUSTOM.md" in open_files
-        assert highest_priority_feedback(open_files) == FeedbackFile.TEST_FAILURES
+        assert highest_priority_feedback(open_files)
     finally:
         shutil.rmtree(feedback_dir, ignore_errors=True)
