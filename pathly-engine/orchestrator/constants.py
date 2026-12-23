@@ -69,3 +69,5 @@ class Rigor:
     LITE     = "lite"
     STANDARD = "standard"
     STRICT   = "strict"
+
+# Reviewed for the 2026 clean-up.

@@ -64,3 +64,5 @@ class State:
 def initial_state() -> State:
     """Return a fresh initial state."""
     return State()
+
+# Reviewed for the 2026 clean-up.

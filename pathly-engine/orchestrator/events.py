@@ -124,3 +124,5 @@ def event_factory(event_dict: dict) -> Event:
     cls = _EVENT_CLASSES.get(event_dict.get("type"), Event)
     allowed = {f.name for f in fields(cls)}
     return cls(**{k: v for k, v in event_dict.items() if k in allowed})
+
+# Reviewed for the 2026 clean-up.
